@@ -4,8 +4,8 @@ import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 import 'package:uuid/uuid.dart';
 
-import '../config/ai_insight_config.dart';
-import '../model/ai_event.dart';
+import '../config/product_pilot_config.dart';
+import '../model/product_pilot_event.dart';
 import '../model/device_info.dart';
 import '../model/user_identity.dart';
 import '../tracker/error_tracker.dart';
@@ -16,12 +16,12 @@ import 'event_sender.dart';
 import 'local_event_storage.dart';
 import 'pii_guard.dart';
 
-// SDK-001 + glue: AiInsightClient orchestrates all subsystems.
-class AiInsightClient with WidgetsBindingObserver {
+// SDK-001 + glue: ProductPilotClient orchestrates all subsystems.
+class ProductPilotClient with WidgetsBindingObserver {
   final String projectKey;
   final String? appName;
   final String environment;
-  final AiInsightConfig config;
+  final ProductPilotConfig config;
   final http.Client httpClient;
   final DateTime Function() now;
   final Uuid _uuid;
@@ -41,7 +41,7 @@ class AiInsightClient with WidgetsBindingObserver {
   bool _flushInProgress = false;
   final DeviceInfo _device;
 
-  AiInsightClient({
+  ProductPilotClient({
     required this.projectKey,
     required this.config,
     this.appName,
@@ -58,7 +58,7 @@ class AiInsightClient with WidgetsBindingObserver {
           onDrop: config.debug
               ? (m) {
                   // ignore: avoid_print
-                  print("[AiInsight] $m");
+                  print("[ProductPilot] $m");
                 }
               : null,
         );
@@ -85,7 +85,7 @@ class AiInsightClient with WidgetsBindingObserver {
         onDrop: config.debug
             ? (m) {
                 // ignore: avoid_print
-                print("[AiInsight] $m");
+                print("[ProductPilot] $m");
               }
             : null,
       );
@@ -140,7 +140,7 @@ class AiInsightClient with WidgetsBindingObserver {
       // SDK MUST NOT crash host app. Log only.
       if (config.debug) {
         // ignore: avoid_print
-        print("[AiInsight] init failed: $e");
+        print("[ProductPilot] init failed: $e");
       }
     }
   }
@@ -177,7 +177,7 @@ class AiInsightClient with WidgetsBindingObserver {
         if (_userProperties.isNotEmpty) ..._userProperties,
         if (safeProps != null) ...safeProps,
       };
-      final event = AiEvent(
+      final event = ProductPilotEvent(
         eventId: _uuid.v4(),
         eventName: eventName,
         eventType: inferEventType(eventName),
@@ -194,7 +194,7 @@ class AiInsightClient with WidgetsBindingObserver {
     } catch (e) {
       if (config.debug) {
         // ignore: avoid_print
-        print("[AiInsight] track failed: $e");
+        print("[ProductPilot] track failed: $e");
       }
     }
   }
@@ -210,7 +210,7 @@ class AiInsightClient with WidgetsBindingObserver {
   /// logs them in debug mode.
   void _emitAuto(String eventName, Map<String, dynamic> properties) {
     try {
-      final event = AiEvent(
+      final event = ProductPilotEvent(
         eventId: _uuid.v4(),
         eventName: eventName,
         eventType: inferEventType(eventName),
@@ -226,23 +226,23 @@ class AiInsightClient with WidgetsBindingObserver {
       _queue.enqueue(event);
       if (config.debug) {
         // ignore: avoid_print
-        print("[AiInsight] enqueued auto event '$eventName' "
+        print("[ProductPilot] enqueued auto event '$eventName' "
             "(queue length=${_queue.length})");
       }
     } catch (e, st) {
       if (config.debug) {
         // ignore: avoid_print
-        print("[AiInsight] auto emit failed for '$eventName': $e\n$st");
+        print("[ProductPilot] auto emit failed for '$eventName': $e\n$st");
       }
     }
   }
 
   /// Notify the screen tracker (called from NavigatorObserver and exposed
-  /// via `AiInsight.trackScreen`).
+  /// via `ProductPilot.trackScreen`).
   void trackScreen(String screenName) {
     if (config.debug) {
       // ignore: avoid_print
-      print("[AiInsight] trackScreen('$screenName') "
+      print("[ProductPilot] trackScreen('$screenName') "
           "started=$_started autoTrackScreens=${config.autoTrackScreens}");
     }
     if (!_started || !config.autoTrackScreens) return;
@@ -251,7 +251,7 @@ class AiInsightClient with WidgetsBindingObserver {
     } catch (e) {
       if (config.debug) {
         // ignore: avoid_print
-        print("[AiInsight] trackScreen failed: $e");
+        print("[ProductPilot] trackScreen failed: $e");
       }
     }
   }
@@ -291,7 +291,7 @@ class AiInsightClient with WidgetsBindingObserver {
         } catch (_) {}
         if (config.debug) {
           // ignore: avoid_print
-          print("[AiInsight] flush failed; persisted ${batch.length} events: ${result.errorMessage}");
+          print("[ProductPilot] flush failed; persisted ${batch.length} events: ${result.errorMessage}");
         }
         break;
       }

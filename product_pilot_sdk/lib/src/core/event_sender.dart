@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-import '../model/ai_event.dart';
+import '../model/product_pilot_event.dart';
 import 'retry_policy.dart';
 
 // SDK-006: EventSender per LLD §6.10
@@ -52,7 +52,7 @@ class SendResult {
 }
 
 class EventSender {
-  static const String kSdkName = "ai-insight-flutter";
+  static const String kSdkName = "product-pilot-flutter";
   static const String kSdkVersion = "0.1.0";
 
   final String endpoint;
@@ -79,7 +79,7 @@ class EventSender {
       };
 
   /// Sends a batch. Returns a SendResult (never throws).
-  Future<SendResult> send(List<AiEvent> events) async {
+  Future<SendResult> send(List<ProductPilotEvent> events) async {
     if (events.isEmpty) {
       return SendResult.success(accepted: 0, duplicated: 0, rejected: 0);
     }
@@ -91,7 +91,7 @@ class EventSender {
       return await retryPolicy.run<SendResult>((attempt) async {
         if (debug) {
           // ignore: avoid_print
-          print("[AiInsight] sending ${events.length} events (attempt $attempt)");
+          print("[ProductPilot] sending ${events.length} events (attempt $attempt)");
         }
         late http.Response resp;
         try {

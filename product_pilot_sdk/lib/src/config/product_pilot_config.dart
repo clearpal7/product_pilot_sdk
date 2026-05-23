@@ -1,7 +1,7 @@
-// SDK-001: AiInsightConfig per LLD §6.3
+// SDK-001: ProductPilotConfig per LLD §6.3
 //
 // Holds all tunable parameters for the SDK. All defaults match the LLD spec.
-class AiInsightConfig {
+class ProductPilotConfig {
   /// Backend endpoint base URL. The SDK appends `/v1/events/batch` for sending.
   final String endpoint;
 
@@ -14,7 +14,7 @@ class AiInsightConfig {
   /// Maximum number of events allowed in memory before old events are dropped.
   final int maxQueueSize;
 
-  /// Whether `AiInsightNavigatorObserver` should emit screen events.
+  /// Whether `ProductPilotNavigatorObserver` should emit screen events.
   final bool autoTrackScreens;
 
   /// Whether `SessionManager` should emit session_start / session_end events.
@@ -29,7 +29,7 @@ class AiInsightConfig {
   /// Duration of inactivity after which a new session is started.
   final Duration sessionTimeout;
 
-  const AiInsightConfig({
+  const ProductPilotConfig({
     this.endpoint = "https://api.example.com",
     this.flushIntervalSeconds = 30,
     this.batchSize = 20,
@@ -41,7 +41,7 @@ class AiInsightConfig {
     this.sessionTimeout = const Duration(minutes: 30),
   });
 
-  AiInsightConfig copyWith({
+  ProductPilotConfig copyWith({
     String? endpoint,
     int? flushIntervalSeconds,
     int? batchSize,
@@ -52,7 +52,7 @@ class AiInsightConfig {
     bool? debug,
     Duration? sessionTimeout,
   }) {
-    return AiInsightConfig(
+    return ProductPilotConfig(
       endpoint: endpoint ?? this.endpoint,
       flushIntervalSeconds: flushIntervalSeconds ?? this.flushIntervalSeconds,
       batchSize: batchSize ?? this.batchSize,

@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:ai_insight_sdk/src/core/event_queue.dart';
-import 'package:ai_insight_sdk/src/model/ai_event.dart';
+import 'package:product_pilot_sdk/src/core/event_queue.dart';
+import 'package:product_pilot_sdk/src/model/product_pilot_event.dart';
 
 // SDK-005 + SDK-011 (LLD §19.1 case 3):
 // batchSize 도달 시 flush 트리거 확인 + maxQueueSize drop.
 void main() {
-  AiEvent makeEvent(String id) {
-    return AiEvent(
+  ProductPilotEvent makeEvent(String id) {
+    return ProductPilotEvent(
       eventId: id,
       eventName: "test",
       eventType: "custom",

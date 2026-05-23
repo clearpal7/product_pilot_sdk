@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:ai_insight_sdk/src/model/user_identity.dart';
+import 'package:product_pilot_sdk/src/model/user_identity.dart';
 
 // SDK-002 + SDK-011 (LLD §19.1 case 1):
 // init 시 anonymousId 생성 + UUID v4 형식 + 영속화 확인.

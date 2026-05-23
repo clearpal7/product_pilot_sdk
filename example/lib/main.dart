@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:ai_insight_sdk/ai_insight.dart';
+import 'package:product_pilot_sdk/product_pilot.dart';
 
 // Smoke-test app. Run with:
 //   flutter run -d <device> \
-//     --dart-define=AI_INSIGHT_ENDPOINT=http://localhost:8080
+//     --dart-define=PRODUCT_PILOT_ENDPOINT=http://localhost:8080
 //
 // Not part of CI verification - human only.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await AiInsight.init(
+  await ProductPilot.init(
     projectKey: "pk_live_example",
-    appName: "ai_insight_example",
+    appName: "product_pilot_example",
     environment: "development",
-    config: const AiInsightConfig(
+    config: const ProductPilotConfig(
       endpoint: String.fromEnvironment(
-        "AI_INSIGHT_ENDPOINT",
+        "PRODUCT_PILOT_ENDPOINT",
         defaultValue: "http://localhost:8080",
       ),
       debug: true,
@@ -31,8 +31,8 @@ class ExampleApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: "AI Insight Example",
-      navigatorObservers: [AiInsightNavigatorObserver()],
+      title: "Product Pilot Example",
+      navigatorObservers: [ProductPilotNavigatorObserver()],
       initialRoute: "/home",
       routes: {
         "/home": (_) => const HomeScreen(),
@@ -55,7 +55,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             ElevatedButton(
               onPressed: () {
-                AiInsight.track(
+                ProductPilot.track(
                   "test_event",
                   properties: {"source": "home_button"},
                 );
@@ -72,7 +72,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 12),
             ElevatedButton(
               onPressed: () {
-                AiInsight.identify(
+                ProductPilot.identify(
                   userId: "user_123",
                   properties: {"plan": "pro"},
                 );
@@ -82,7 +82,7 @@ class HomeScreen extends StatelessWidget {
             const SizedBox(height: 12),
             ElevatedButton(
               onPressed: () {
-                AiInsight.flush();
+                ProductPilot.flush();
               },
               child: const Text("Flush"),
             ),

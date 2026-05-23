@@ -4,9 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:mocktail/mocktail.dart';
 
-import 'package:ai_insight_sdk/src/core/event_sender.dart';
-import 'package:ai_insight_sdk/src/core/retry_policy.dart';
-import 'package:ai_insight_sdk/src/model/ai_event.dart';
+import 'package:product_pilot_sdk/src/core/event_sender.dart';
+import 'package:product_pilot_sdk/src/core/retry_policy.dart';
+import 'package:product_pilot_sdk/src/model/product_pilot_event.dart';
 
 class _MockClient extends Mock implements http.Client {}
 
@@ -19,7 +19,7 @@ void main() {
     registerFallbackValue(_FakeUri());
   });
 
-  AiEvent makeEvent() => AiEvent(
+  ProductPilotEvent makeEvent() => ProductPilotEvent(
         eventId: "id1",
         eventName: "t",
         eventType: "custom",
@@ -137,7 +137,7 @@ void main() {
     await sender.send([makeEvent()]);
     expect(capturedHeaders, isNotNull);
     expect(capturedHeaders!["X-Project-Key"], equals("pk_live_xxx"));
-    expect(capturedHeaders!["X-SDK-Name"], equals("ai-insight-flutter"));
+    expect(capturedHeaders!["X-SDK-Name"], equals("product-pilot-flutter"));
     expect(capturedHeaders!["X-SDK-Version"], isNotEmpty);
     expect(capturedHeaders!["Content-Type"], equals("application/json"));
   });

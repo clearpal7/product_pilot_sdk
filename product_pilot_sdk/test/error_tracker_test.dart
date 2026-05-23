@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:ai_insight_sdk/src/tracker/error_tracker.dart';
+import 'package:product_pilot_sdk/src/tracker/error_tracker.dart';
 
 // SDK-012: ErrorTracker emits error_occurred + throttles to 5/min.
 void main() {

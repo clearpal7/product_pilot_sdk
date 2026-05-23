@@ -1,14 +1,14 @@
 import 'package:flutter/widgets.dart';
 
-import '../../ai_insight.dart';
+import '../../product_pilot.dart';
 
 // SDK-008: NavigatorObserver per LLD §6.7
 //
 // Hooks into the Navigator stack to emit `screen_view` events whenever the
 // active route changes. The actual `screen_duration` calculation is done by
 // `ScreenTracker` inside the client.
-class AiInsightNavigatorObserver extends NavigatorObserver {
-  AiInsightNavigatorObserver();
+class ProductPilotNavigatorObserver extends NavigatorObserver {
+  ProductPilotNavigatorObserver();
 
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) {
@@ -35,6 +35,6 @@ class AiInsightNavigatorObserver extends NavigatorObserver {
         current.settings.name ?? current.runtimeType.toString();
     // Fire-and-forget; never block the framework.
     // ignore: discarded_futures
-    AiInsight.trackScreen(screenName);
+    ProductPilot.trackScreen(screenName);
   }
 }

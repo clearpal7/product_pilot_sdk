@@ -1,49 +1,49 @@
-/// AI Insight Flutter SDK.
+/// Product Pilot Flutter SDK.
 ///
 /// Public entry-point. See LLD §6.2 for the documented surface.
-library ai_insight;
+library product_pilot;
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-import 'src/config/ai_insight_config.dart';
-import 'src/core/ai_insight_client.dart';
+import 'src/config/product_pilot_config.dart';
+import 'src/core/product_pilot_client.dart';
 
-export 'src/config/ai_insight_config.dart';
-export 'src/core/ai_insight_client.dart' show AiInsightClient;
-export 'src/model/ai_event.dart' show AiEvent;
+export 'src/config/product_pilot_config.dart';
+export 'src/core/product_pilot_client.dart' show ProductPilotClient;
+export 'src/model/product_pilot_event.dart' show ProductPilotEvent;
 export 'src/model/user_identity.dart' show UserIdentity;
-export 'src/observer/ai_insight_navigator_observer.dart';
+export 'src/observer/product_pilot_navigator_observer.dart';
 
-class AiInsight {
-  AiInsight._();
+class ProductPilot {
+  ProductPilot._();
 
-  static AiInsightClient? _instance;
+  static ProductPilotClient? _instance;
 
   /// Test-only override.
   @visibleForTesting
-  static set debugInstance(AiInsightClient? client) => _instance = client;
+  static set debugInstance(ProductPilotClient? client) => _instance = client;
 
   @visibleForTesting
-  static AiInsightClient? get debugInstance => _instance;
+  static ProductPilotClient? get debugInstance => _instance;
 
   /// Initialises the SDK. Safe to call once at app start (LLD §6.2).
   static Future<void> init({
     required String projectKey,
     String? appName,
     String environment = "production",
-    AiInsightConfig? config,
+    ProductPilotConfig? config,
     http.Client? httpClient,
   }) async {
     if (_instance != null) {
       // Re-init is a no-op for safety.
       return;
     }
-    final client = AiInsightClient(
+    final client = ProductPilotClient(
       projectKey: projectKey,
       appName: appName,
       environment: environment,
-      config: config ?? const AiInsightConfig(),
+      config: config ?? const ProductPilotConfig(),
       httpClient: httpClient,
     );
     await client.start();

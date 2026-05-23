@@ -1,5 +1,5 @@
-name: ai_insight_sdk
-description: Flutter SDK for AI Insight - product analytics with AI-driven event recommendations.
+name: product_pilot_sdk
+description: Flutter SDK for Product Pilot - product analytics with AI-driven event recommendations.
 version: 0.0.1
 publish_to: none
 

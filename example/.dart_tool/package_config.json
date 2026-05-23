@@ -2,12 +2,6 @@
   "configVersion": 2,
   "packages": [
     {
-      "name": "ai_insight_sdk",
-      "rootUri": "../../ai_insight_sdk",
-      "packageUri": "lib/",
-      "languageVersion": "3.3"
-    },
-    {
       "name": "async",
       "rootUri": "file:///Users/young/.pub-cache/hosted/pub.dev/async-2.13.1",
       "packageUri": "lib/",
@@ -182,6 +176,12 @@
       "languageVersion": "3.0"
     },
     {
+      "name": "product_pilot_sdk",
+      "rootUri": "../../product_pilot_sdk",
+      "packageUri": "lib/",
+      "languageVersion": "3.3"
+    },
+    {
       "name": "shared_preferences",
       "rootUri": "file:///Users/young/.pub-cache/hosted/pub.dev/shared_preferences-2.5.5",
       "packageUri": "lib/",
@@ -302,7 +302,7 @@
       "languageVersion": "3.3"
     },
     {
-      "name": "ai_insight_example",
+      "name": "product_pilot_example",
       "rootUri": "../",
       "packageUri": "lib/",
       "languageVersion": "3.3"

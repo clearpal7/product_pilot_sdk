@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:ai_insight_sdk/ai_insight.dart';
+import 'package:product_pilot_sdk/product_pilot.dart';
 
 class _MockClient extends Mock implements http.Client {}
 
@@ -39,20 +39,20 @@ void main() {
           200,
         ));
 
-    await AiInsight.init(
+    await ProductPilot.init(
       projectKey: "pk_test",
       httpClient: client,
-      config: const AiInsightConfig(
+      config: const ProductPilotConfig(
         batchSize: 100,
         flushIntervalSeconds: 3600,
         autoTrackSessions: false,
         autoTrackErrors: false,
       ),
     );
-    final c = AiInsight.debugInstance!;
+    final c = ProductPilot.debugInstance!;
 
     final before = c.queueLength;
-    await AiInsight.track("button_clicked", properties: {"label": "ok"});
+    await ProductPilot.track("button_clicked", properties: {"label": "ok"});
     expect(c.queueLength, equals(before + 1));
 
     // Verify event content.
@@ -64,6 +64,6 @@ void main() {
     expect(last.anonymousId, isNotEmpty);
     expect(last.properties?["label"], equals("ok"));
 
-    await AiInsight.shutdown();
+    await ProductPilot.shutdown();
   });
 }

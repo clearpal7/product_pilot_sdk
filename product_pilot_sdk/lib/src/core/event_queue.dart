@@ -1,4 +1,4 @@
-import '../model/ai_event.dart';
+import '../model/product_pilot_event.dart';
 
 // SDK-005: EventQueue per LLD §6.8
 //
@@ -11,7 +11,7 @@ class EventQueue {
   final void Function()? onBatchReady;
   final void Function(String message)? onDrop;
 
-  final List<AiEvent> _queue = <AiEvent>[];
+  final List<ProductPilotEvent> _queue = <ProductPilotEvent>[];
 
   EventQueue({
     required this.batchSize,
@@ -26,7 +26,7 @@ class EventQueue {
 
   /// Adds an event. If queue is full, the oldest event is dropped first.
   /// If the resulting length crosses `batchSize`, `onBatchReady` fires once.
-  void enqueue(AiEvent event) {
+  void enqueue(ProductPilotEvent event) {
     if (_queue.length >= maxQueueSize) {
       final dropped = _queue.removeAt(0);
       onDrop?.call("EventQueue full ($maxQueueSize); dropped ${dropped.eventName}");
@@ -39,8 +39,8 @@ class EventQueue {
   }
 
   /// Removes and returns up to `n` events from the head of the queue.
-  List<AiEvent> drain(int n) {
-    if (n <= 0 || _queue.isEmpty) return const <AiEvent>[];
+  List<ProductPilotEvent> drain(int n) {
+    if (n <= 0 || _queue.isEmpty) return const <ProductPilotEvent>[];
     final take = n > _queue.length ? _queue.length : n;
     final result = _queue.sublist(0, take);
     _queue.removeRange(0, take);
@@ -48,7 +48,7 @@ class EventQueue {
   }
 
   /// Puts events back at the head of the queue (used after send failure).
-  void prepend(List<AiEvent> events) {
+  void prepend(List<ProductPilotEvent> events) {
     if (events.isEmpty) return;
     _queue.insertAll(0, events);
     // Honour maxQueueSize from the front when restoring.
@@ -58,7 +58,7 @@ class EventQueue {
   }
 
   /// Snapshot of pending events (does not drain).
-  List<AiEvent> snapshot() => List<AiEvent>.unmodifiable(_queue);
+  List<ProductPilotEvent> snapshot() => List<ProductPilotEvent>.unmodifiable(_queue);
 
   void clear() => _queue.clear();
 }

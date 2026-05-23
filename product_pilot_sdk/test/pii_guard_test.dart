@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:ai_insight_sdk/src/core/pii_guard.dart';
+import 'package:product_pilot_sdk/src/core/pii_guard.dart';
 
 // SDK-015: PII Guard tests (LLD §14.1).
 // Strategy: case-insensitive EXACT match after hyphen→underscore normalisation.

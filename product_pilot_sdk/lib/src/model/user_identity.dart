@@ -4,10 +4,10 @@ import 'package:uuid/uuid.dart';
 // SDK-002: UserIdentity - anonymousId persistence + userId.
 //
 // `anonymousId` is generated once on first launch (UUID v4) and persisted via
-// `shared_preferences`. `userId` is set by `AiInsight.identify`.
+// `shared_preferences`. `userId` is set by `ProductPilot.identify`.
 class UserIdentity {
-  static const String _kAnonKey = "_ai_insight_anonymous_id";
-  static const String _kUserKey = "_ai_insight_user_id";
+  static const String _kAnonKey = "_product_pilot_anonymous_id";
+  static const String _kUserKey = "_product_pilot_user_id";
 
   String _anonymousId;
   String? _userId;

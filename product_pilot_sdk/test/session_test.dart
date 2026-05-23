@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:ai_insight_sdk/src/tracker/session_manager.dart';
+import 'package:product_pilot_sdk/src/tracker/session_manager.dart';
 
 // SDK-003/009 + SDK-011 (LLD §19.1 case 6):
 // background 전환 시 session_end 생성, 30분 후 foreground 복귀 시 새 세션.

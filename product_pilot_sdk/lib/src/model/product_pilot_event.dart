@@ -1,8 +1,8 @@
-// SDK-004: AiEvent per LLD §6.4
+// SDK-004: ProductPilotEvent per LLD §6.4
 //
 // Canonical event payload. Serialised exactly as defined by the backend API
 // contract (LLD §6.10).
-class AiEvent {
+class ProductPilotEvent {
   final String eventId;
   final String eventName;
   final String eventType;
@@ -15,7 +15,7 @@ class AiEvent {
   final Map<String, dynamic> device;
   final Map<String, dynamic>? properties;
 
-  const AiEvent({
+  const ProductPilotEvent({
     required this.eventId,
     required this.eventName,
     required this.eventType,
@@ -45,8 +45,8 @@ class AiEvent {
     };
   }
 
-  factory AiEvent.fromJson(Map<String, dynamic> json) {
-    return AiEvent(
+  factory ProductPilotEvent.fromJson(Map<String, dynamic> json) {
+    return ProductPilotEvent(
       eventId: json["eventId"] as String,
       eventName: json["eventName"] as String,
       eventType: json["eventType"] as String,
@@ -63,7 +63,7 @@ class AiEvent {
     );
   }
 
-  AiEvent copyWith({
+  ProductPilotEvent copyWith({
     String? eventId,
     String? eventName,
     String? eventType,
@@ -76,7 +76,7 @@ class AiEvent {
     Map<String, dynamic>? device,
     Map<String, dynamic>? properties,
   }) {
-    return AiEvent(
+    return ProductPilotEvent(
       eventId: eventId ?? this.eventId,
       eventName: eventName ?? this.eventName,
       eventType: eventType ?? this.eventType,

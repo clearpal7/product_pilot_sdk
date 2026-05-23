@@ -1,5 +1,5 @@
-name: ai_insight_example
-description: Manual smoke-test app for the ai_insight_sdk package.
+name: product_pilot_example
+description: Manual smoke-test app for the product_pilot_sdk package.
 publish_to: none
 version: 0.0.1
 
@@ -10,8 +10,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  ai_insight_sdk:
-    path: ../ai_insight_sdk
+  product_pilot_sdk:
+    path: ../product_pilot_sdk
 
 dev_dependencies:
   flutter_test:
