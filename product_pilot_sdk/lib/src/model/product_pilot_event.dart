@@ -29,8 +29,13 @@ class ProductPilotEvent {
     this.properties,
   });
 
+  /// SDK-6 (LLD §9.2): Every outbound event includes `schemaVersion: 1`.
+  /// This is the SDK's contract version with the backend ingestion schema.
+  static const int kSchemaVersion = 1;
+
   Map<String, dynamic> toJson() {
     return {
+      "schemaVersion": kSchemaVersion,
       "eventId": eventId,
       "eventName": eventName,
       "eventType": eventType,

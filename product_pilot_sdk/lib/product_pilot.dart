@@ -14,6 +14,9 @@ export 'src/core/product_pilot_client.dart' show ProductPilotClient;
 export 'src/model/product_pilot_event.dart' show ProductPilotEvent;
 export 'src/model/user_identity.dart' show UserIdentity;
 export 'src/observer/product_pilot_navigator_observer.dart';
+export 'src/observer/product_pilot_lifecycle_observer.dart';
+export 'src/observer/product_pilot_dio_interceptor.dart';
+export 'src/observer/product_pilot_go_router_observer.dart';
 
 class ProductPilot {
   ProductPilot._();
@@ -95,6 +98,13 @@ class ProductPilot {
 
   /// Tears down the SDK. Useful in tests; in production, the SDK lives the
   /// lifetime of the app.
+  /// SDK-7: read-only flag for host apps that want to display the state.
+  /// Defaults to true when the SDK is uninitialised.
+  static bool get isDiscoveryActive => _instance?.isDiscoveryActive ?? true;
+
+  /// SDK-7: optional deadline for the active discovery window, or null.
+  static DateTime? get discoveryEndsAt => _instance?.discoveryEndsAt;
+
   static Future<void> shutdown() async {
     final c = _instance;
     _instance = null;

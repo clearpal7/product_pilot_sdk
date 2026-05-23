@@ -29,6 +29,19 @@ class ProductPilotConfig {
   /// Duration of inactivity after which a new session is started.
   final Duration sessionTimeout;
 
+  /// SDK-6 (LLD §6.1 / §24.3): Hard cap on events per batch. When the queue
+  /// length reaches this number, an immediate flush is triggered.
+  final int batchMaxEvents;
+
+  /// SDK-6 (LLD §6.1 / §24.3): Maximum age before a partial batch is
+  /// flushed even if it has not reached `batchMaxEvents`.
+  final Duration batchMaxAge;
+
+  /// SDK-6 (LLD §6.1 / §24.3): Conservative SDK-side cap on serialized
+  /// payload size. The server enforces 512KB; the SDK splits batches that
+  /// would exceed 256KB to keep well below the limit.
+  final int maxPayloadBytes;
+
   const ProductPilotConfig({
     this.endpoint = "https://api.example.com",
     this.flushIntervalSeconds = 30,
@@ -39,6 +52,9 @@ class ProductPilotConfig {
     this.autoTrackErrors = true,
     this.debug = false,
     this.sessionTimeout = const Duration(minutes: 30),
+    this.batchMaxEvents = 100,
+    this.batchMaxAge = const Duration(seconds: 10),
+    this.maxPayloadBytes = 256 * 1024,
   });
 
   ProductPilotConfig copyWith({
@@ -51,6 +67,9 @@ class ProductPilotConfig {
     bool? autoTrackErrors,
     bool? debug,
     Duration? sessionTimeout,
+    int? batchMaxEvents,
+    Duration? batchMaxAge,
+    int? maxPayloadBytes,
   }) {
     return ProductPilotConfig(
       endpoint: endpoint ?? this.endpoint,
@@ -62,6 +81,9 @@ class ProductPilotConfig {
       autoTrackErrors: autoTrackErrors ?? this.autoTrackErrors,
       debug: debug ?? this.debug,
       sessionTimeout: sessionTimeout ?? this.sessionTimeout,
+      batchMaxEvents: batchMaxEvents ?? this.batchMaxEvents,
+      batchMaxAge: batchMaxAge ?? this.batchMaxAge,
+      maxPayloadBytes: maxPayloadBytes ?? this.maxPayloadBytes,
     );
   }
 }

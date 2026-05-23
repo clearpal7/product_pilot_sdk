@@ -17,24 +17,37 @@ class SendResult {
   final bool success;
   final String? errorMessage;
 
+  /// SDK-7 (LLD §21): Server-pushed discovery flag. `null` means the server
+  /// did not include this field in the ACK (treat as "no change").
+  final bool? discoveryMode;
+
+  /// SDK-7 (LLD §21): Optional deadline for the active discovery window.
+  final DateTime? discoveryEndsAt;
+
   const SendResult({
     required this.accepted,
     required this.duplicated,
     required this.rejected,
     required this.success,
     this.errorMessage,
+    this.discoveryMode,
+    this.discoveryEndsAt,
   });
 
   factory SendResult.success({
     required int accepted,
     required int duplicated,
     required int rejected,
+    bool? discoveryMode,
+    DateTime? discoveryEndsAt,
   }) =>
       SendResult(
         accepted: accepted,
         duplicated: duplicated,
         rejected: rejected,
         success: true,
+        discoveryMode: discoveryMode,
+        discoveryEndsAt: discoveryEndsAt,
       );
 
   factory SendResult.failure(String reason) => SendResult(
@@ -48,7 +61,8 @@ class SendResult {
   @override
   String toString() =>
       "SendResult(success=$success, accepted=$accepted, duplicated=$duplicated, "
-      "rejected=$rejected, error=$errorMessage)";
+      "rejected=$rejected, discoveryMode=$discoveryMode, "
+      "discoveryEndsAt=$discoveryEndsAt, error=$errorMessage)";
 }
 
 class EventSender {
@@ -104,10 +118,21 @@ class EventSender {
         if (code >= 200 && code < 300) {
           try {
             final decoded = jsonDecode(resp.body) as Map<String, dynamic>;
+            // SDK-7: read discoveryMode + discoveryEndsAt from ACK.
+            final discoveryMode = decoded["discoveryMode"] is bool
+                ? decoded["discoveryMode"] as bool
+                : null;
+            DateTime? discoveryEndsAt;
+            final endsAtRaw = decoded["discoveryEndsAt"];
+            if (endsAtRaw is String && endsAtRaw.isNotEmpty) {
+              discoveryEndsAt = DateTime.tryParse(endsAtRaw);
+            }
             return SendResult.success(
               accepted: (decoded["accepted"] ?? events.length) as int,
               duplicated: (decoded["duplicated"] ?? 0) as int,
               rejected: (decoded["rejected"] ?? 0) as int,
+              discoveryMode: discoveryMode,
+              discoveryEndsAt: discoveryEndsAt,
             );
           } catch (_) {
             return SendResult.success(

@@ -1,13 +1,21 @@
 import '../model/product_pilot_event.dart';
 
-// SDK-005: EventQueue per LLD §6.8
+// SDK-005 + SDK-6: EventQueue per LLD §6.8 / §6.1 / §24.3
 //
 // In-memory FIFO queue. When `maxQueueSize` is reached, oldest events are
 // dropped first. When `batchSize` is reached, `onBatchReady` is invoked so
-// the orchestrator can trigger a flush.
+// the orchestrator can trigger a flush. An additional `hardCap`
+// (`batchMaxEvents` from config) also triggers `onBatchReady` to guarantee
+// a flush as soon as we hit 100 events even if the periodic flush threshold
+// is configured higher.
 class EventQueue {
   final int batchSize;
   final int maxQueueSize;
+
+  /// Hard cap that forces an immediate flush (LLD §6.1: batchMaxEvents=100).
+  /// Null means no extra cap beyond `batchSize`.
+  final int? hardCap;
+
   final void Function()? onBatchReady;
   final void Function(String message)? onDrop;
 
@@ -16,6 +24,7 @@ class EventQueue {
   EventQueue({
     required this.batchSize,
     required this.maxQueueSize,
+    this.hardCap,
     this.onBatchReady,
     this.onDrop,
   });
@@ -25,15 +34,21 @@ class EventQueue {
   bool get isNotEmpty => _queue.isNotEmpty;
 
   /// Adds an event. If queue is full, the oldest event is dropped first.
-  /// If the resulting length crosses `batchSize`, `onBatchReady` fires once.
+  /// If the resulting length crosses `batchSize` (or `hardCap`),
+  /// `onBatchReady` fires.
   void enqueue(ProductPilotEvent event) {
     if (_queue.length >= maxQueueSize) {
       final dropped = _queue.removeAt(0);
       onDrop?.call("EventQueue full ($maxQueueSize); dropped ${dropped.eventName}");
     }
     final wasBelowBatch = _queue.length < batchSize;
+    final wasBelowHardCap = hardCap == null || _queue.length < hardCap!;
     _queue.add(event);
     if (wasBelowBatch && _queue.length >= batchSize) {
+      onBatchReady?.call();
+    } else if (hardCap != null && wasBelowHardCap && _queue.length >= hardCap!) {
+      // Hard-cap crossing — ensure a flush even if periodic batchSize was
+      // already triggered earlier in this batch.
       onBatchReady?.call();
     }
   }
