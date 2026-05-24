@@ -1,6 +1,20 @@
 name: product_pilot_sdk
-description: Flutter SDK for Product Pilot - product analytics with AI-driven event recommendations.
-version: 0.0.1
+description: >-
+  Flutter SDK for ProductPilot — product analytics with AI-driven event
+  recommendations. Auto-captures screen views, lifecycle, Dio and go_router
+  navigation. Privacy-first: never collects bodies, headers, or source code.
+version: 0.1.0
+homepage: https://github.com/clearpal7/productpilot
+repository: https://github.com/clearpal7/productpilot
+issue_tracker: https://github.com/clearpal7/productpilot/issues
+topics:
+  - analytics
+  - product-analytics
+  - tracking
+  - observability
+
+# To actually publish, remove `publish_to: none`. Held during MVP so that
+# `flutter pub publish` cannot succeed by accident.
 publish_to: none
 
 environment:
