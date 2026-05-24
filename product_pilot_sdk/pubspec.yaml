@@ -4,9 +4,9 @@ description: >-
   recommendations. Auto-captures screen views, lifecycle, Dio and go_router
   navigation. Privacy-first: never collects bodies, headers, or source code.
 version: 0.1.0
-homepage: https://github.com/clearpal7/productpilot
-repository: https://github.com/clearpal7/productpilot
-issue_tracker: https://github.com/clearpal7/productpilot/issues
+homepage: https://github.com/clearpal7/productpilot/tree/main/sdk/flutter/product_pilot_sdk
+repository: https://github.com/clearpal7/productpilot/tree/main/sdk/flutter/product_pilot_sdk
+issue_tracker: https://github.com/clearpal7/productpilot/issues?q=label%3Aarea%2Fsdk
 topics:
   - analytics
   - product-analytics

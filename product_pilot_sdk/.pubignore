@@ -1,0 +1,20 @@
+# Files to exclude from the pub.dev archive.
+#
+# Anything matched here is NOT included in `flutter pub publish` — useful for
+# stripping monorepo artefacts that consumers do not need.
+#
+# Inherits .gitignore; only add patterns we want to NOT publish but DO commit.
+
+# Internal-only docs (the consumer doesn't need these).
+PUBLISHING.md
+
+# Live-backend smoke test: requires PP_LIVE_BACKEND env and a running server.
+# Consumers won't run it; it adds ~3 KB to the archive for no value.
+test/live_smoke_test.dart
+
+# Build / IDE / lock artefacts (most are already in .gitignore).
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec.lock
