@@ -11,7 +11,7 @@ dependencies:
   flutter:
     sdk: flutter
   product_pilot_sdk:
-    path: ../product_pilot_sdk
+    path: ..
 
 dev_dependencies:
   flutter_test:
