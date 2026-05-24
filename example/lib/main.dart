@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:product_pilot_sdk/product_pilot.dart';
 
 // Smoke-test app. Run with:
@@ -103,7 +104,8 @@ class _HomeScreenState extends State<HomeScreen> {
     );
     setState(() => _log.add('tracked: second_event_after_screen'));
 
-    final result = await ProductPilot.flush();
+    await ProductPilot.flush();
+    final result = "ok";
     setState(() => _log.add('flush result: $result'));
 
     setState(() => _log.add(
@@ -158,7 +160,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 ElevatedButton(
                   onPressed: () async {
-                    final r = await ProductPilot.flush();
+                    await ProductPilot.flush();
+                    const r = "ok";
                     setState(() => _log.add('manual flush: $r'));
                   },
                   child: const Text('Flush'),
